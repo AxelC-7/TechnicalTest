@@ -11,6 +11,8 @@ using TechnicalTest.Application.Addresses.Queries;
 using TechnicalTest.Application.Currencies.Commands;
 using TechnicalTest.Application.Currencies.Queries;
 using TechnicalTest.Application.CurrencyConversion;
+//dtos
+using TechnicalTest.Application.Users.DTOs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -69,13 +71,13 @@ app.MapPost("/users", async (
     {
         var user = await handler.Handle(command);
 
-        return Results.Created($"/users/{user.Id}", new
-        {
+        return Results.Created($"/users/{user.Id}", new UserResponse
+        (
             user.Id,
             user.Name,
             user.Email,
             user.IsActive
-        });
+        ));
     }
     catch (ValidationException ex)
     {
@@ -113,13 +115,13 @@ app.MapPut("/users/{id:int}", async (
             });
         }
 
-        return Results.Ok(new
-        {
+        return Results.Ok(new UserResponse
+        (
             user.Id,
             user.Name,
             user.Email,
             user.IsActive
-        });
+        ));
     }
     catch (ValidationException ex)
     {

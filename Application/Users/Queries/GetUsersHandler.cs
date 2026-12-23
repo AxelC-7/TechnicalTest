@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TechnicalTest.Domain.Entities;
+using TechnicalTest.Application.Users.DTOs;
 using TechnicalTest.Infrastructure.Data;
 
 namespace TechnicalTest.Application.Users.Queries;
@@ -13,7 +13,7 @@ public class GetUsersHandler
         _context = context;
     }
 
-    public async Task<List<User>> Handle(GetUsersQuery query)
+    public async Task<List<UserResponse>> Handle(GetUsersQuery query)
     {
         var usersQuery = _context.Users.AsQueryable();
 
@@ -25,13 +25,13 @@ public class GetUsersHandler
         }
 
         return await usersQuery
-            .Select(user => new User
-            {
-                Id = user.Id,
-                Name = user.Name,
-                Email = user.Email,
-                IsActive = user.IsActive
-            })
+            .Select(user => new UserResponse
+            (
+                user.Id,
+                user.Name,
+                user.Email,
+                user.IsActive
+            ))
             .ToListAsync();
     }
 }
