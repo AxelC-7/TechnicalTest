@@ -20,7 +20,6 @@ El proyecto separa las responsabilidades en las siguientes carpetas:
 - `Domain/Entities`: entidades del dominio (`User`, `Address` y `Currency`).
 - `Application`: comandos, consultas y handlers.
 - `Infrastructure/Data`: contexto de Entity Framework Core.
-- `Infrastructure/Security`: componentes relacionados con seguridad.
 - `Validators`: validadores de solicitudes mediante FluentValidation.
 - `Migrations`: migraciones de Entity Framework Core.
 
@@ -125,7 +124,7 @@ curl -i -X POST http://localhost:5220/users \
   -d '{"name":"Axel","email":"axel@example.com"}'
 ```
 
-El endpoint genera una contraseña aleatoria y almacena su hash. El hash nunca se devuelve en las respuestas ya que no se menciona ese punto.
+El endpoint genera una contraseña aleatoria y almacena su hash. El hash nunca se devuelve en las respuestas.
 
 ### Addresses
 
@@ -161,6 +160,12 @@ curl -i -X POST http://localhost:5220/currencies \
   -H "X-API-KEY: technical-test-key-2026" \
   -H "Content-Type: application/json" \
   -d '{"code":"PYG","name":"Guarani paraguayo","rateToBase":1}'
+```
+```bash
+curl -i -X POST http://localhost:5220/currencies \
+  -H "X-API-KEY: technical-test-key-2026" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"USD","name":"Dólar estadounidense","rateToBase":7300}'
 ```
 
 El código de moneda debe ser único. `RateToBase` debe ser mayor que cero.
