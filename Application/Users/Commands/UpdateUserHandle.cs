@@ -41,7 +41,7 @@ public class UpdateUserHandler
 
         user.Name = command.Name;
         user.Email = command.Email;
-        user.IsActive = command.IsActive;
+        user.IsActive = command.IsActive ?? user.IsActive;
 
         await _context.SaveChangesAsync();
 

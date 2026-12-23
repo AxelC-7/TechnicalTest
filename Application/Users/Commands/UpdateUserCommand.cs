@@ -4,5 +4,5 @@ public record UpdateUserCommand(
     int Id,
     string Name,
     string Email,
-    bool IsActive
+    bool? IsActive
 );
